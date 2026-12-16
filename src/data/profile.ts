@@ -61,11 +61,17 @@ export const profile: Profile = {
 	],
 	skills: [
 		{
-			category: "Graphic design",
-			items: ["Figma", "Photoshop", "Illustrator", "InDesign", "Canva"],
+			category: "Graphic Design",
+			items: ["Figma", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Canva"],
 		},
-		{ category: "UI / UX", items: ["Figma", "Adobe XD", "Penpot"] },
-		{ category: "Motion", items: ["After Effects", "Rive", "Capcut"] },
+		{
+			category: "UI/UX Design",
+			items: ["Figma", "Adobe XD", "Penpot", "Sketch", "Wireframing", "Prototyping"],
+		},
+		{
+			category: "Motion & Video",
+			items: ["Adobe After Effects", "Adobe Premiere Pro", "Rive", "CapCut"],
+		},
 		{ category: "3D", items: ["Blender", "Maya", "Spline"] },
 		{
 			category: "Development",
@@ -74,6 +80,7 @@ export const profile: Profile = {
 				"JavaScript",
 				"React",
 				"TypeScript",
+				"Next.js",
 				"GSAP",
 				"Tailwind CSS",
 				"Vite",
@@ -81,6 +88,24 @@ export const profile: Profile = {
 				"SQL",
 				"NoSQL",
 				"MongoDB",
+				"Vercel",
+			],
+		},
+		{
+			category: "Platforms & Digital Tools",
+			items: ["Adobe Experience Manager (AEM)", "LinkedIn", "Research tools", "Digital platforms"],
+		},
+		{
+			category: "Professional Skills",
+			items: [
+				"Communication",
+				"International Marketing",
+				"Research",
+				"Content Creation",
+				"Content Localisation",
+				"Team Collaboration",
+				"Digital Marketing",
+				"Brand Consistency",
 			],
 		},
 	],
@@ -90,7 +115,7 @@ export const profile: Profile = {
 		{ lang: "English", level: "B2" },
 		{ lang: "Arabic", level: "A2" },
 	],
-	tools: ["Word", "Excel", "PowerPoint"],
+	tools: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
 	availability: "Currently available for freelance and collaborations",
 };
 

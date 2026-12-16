@@ -1,15 +1,16 @@
-// ------------------------------------------------------------------
+﻿// ------------------------------------------------------------------
 // PROJECT DATA
 // All names, copy and media below are STRUCTURED PLACEHOLDERS.
 // Swap in real projects by editing these objects — the layout,
 // routing and animations adapt automatically.
-// Drop real images into src/assets/images/work/ and update `src`.
+// Drop real images into public/images/work/ and update `src`.
 // ------------------------------------------------------------------
 
 export interface ProjectMedia {
 	type: "image" | "video";
 	src: string;
 	alt: string;
+	caption?: string;
 	className?: string;
 }
 
@@ -17,6 +18,22 @@ export interface Chapter {
 	title: string;
 	body: string;
 	media?: ProjectMedia[];
+	layout?: "default" | "gallery";
+}
+
+export interface ProjectLink {
+	label: string;
+	href: string;
+	kind?: "pdf" | "external";
+}
+
+export interface ProjectRecommendation {
+	title: string;
+	note: string;
+	imageSrc?: string;
+	imageAlt?: string;
+	pdfLabel?: string;
+	pdfHref?: string;
 }
 
 export interface Project {
@@ -26,9 +43,13 @@ export interface Project {
 	year: string;
 	role: string;
 	disciplines: string[];
+	focus: string;
 	tools: string[];
 	summary: string;
 	statement: string;
+	meta?: { label: string; value: string }[];
+	links?: ProjectLink[];
+	recommendation?: ProjectRecommendation;
 	media: ProjectMedia[];
 	chapters: Chapter[];
 	featured?: boolean;
@@ -36,12 +57,149 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		slug: "daikin-europe-internship",
+		title: "Daikin Europe — Digital Marketing & Creative Experience",
+		subtitle: "Marketing & creative communication within the Daikin360 team",
+		year: "2026",
+		role: "Marketing & Social Media Intern",
+		disciplines: ["Digital marketing", "Creative content", "Visual communication"],
+		focus: "Digital Marketing",
+		tools: ["Adobe Experience Manager (AEM)", "Adobe Creative Cloud", "LinkedIn", "Microsoft Office"],
+		summary:
+			"A professional internship at Daikin Europe, contributing to digital marketing and creative communication within the Daikin360 marketing team.",
+		statement:
+			"During my internship at Daikin Europe, I contributed to digital marketing and creative communication within the Daikin360 team. Working in an international professional environment, I helped translate brand messages into clear, consistent visual and digital content across marketing touchpoints.",
+		meta: [
+			{ label: "Company", value: "Daikin Europe" },
+			{ label: "Department", value: "Marketing" },
+			{ label: "Team", value: "Daikin360" },
+			{ label: "Role", value: "Marketing & Social Media Intern" },
+			{
+				label: "Project type",
+				value: "Professional Internship / Digital Marketing / Creative Content",
+			},
+			{ label: "Location", value: "Belgium" },
+			{ label: "Duration", value: "21 September 2026 – 18 December 2026" },
+		],
+		recommendation: {
+			title: "Recommendation letter",
+			note: "Official recommendation letter from my internship mentor. (Replace the placeholder image/PDF with the real letter.)",
+			imageSrc: "/images/work/daikin/recommendation-letter-placeholder.svg",
+			imageAlt: "Recommendation letter preview placeholder",
+			pdfLabel: "View full recommendation (PDF)",
+			pdfHref: "/images/work/daikin/recommendation-letter.pdf",
+		},
+		media: [
+			{
+				type: "image",
+				src: "/images/work/daikin/hero-placeholder.svg",
+				alt: "Daikin Europe internship — key visual placeholder",
+			},
+		],
+		chapters: [
+			{
+				title: "Context",
+				body: "This internship took place at Daikin Europe within the marketing department, as part of the Daikin360 team. Daikin360 is a Daikin brand focused on clear, service-oriented communication. Working in this international business environment gave me hands-on experience with how a large organisation plans, produces and communicates marketing content across channels.",
+			},
+			{
+				title: "My responsibilities",
+				body: "My role covered a mix of digital and creative tasks. I contributed to social media content creation, including LinkedIn content and communication. I also worked on brochure and marketing material design, supported website-related work for Daikin360, and used Adobe Experience Manager (AEM) as part of the content workflow. Throughout the internship, I took international marketing and content localisation into account, paid close attention to brand consistency and visual communication, and collaborated closely with the marketing team. (Edit this list to match your exact responsibilities.)",
+			},
+			{
+				title: "Selected work — brochures & printed materials",
+				body: "A selection of brochure and printed material work created during the internship. Replace these placeholders with final exports or mockups.",
+				layout: "gallery",
+				media: [
+					{
+						type: "image",
+						src: "/images/work/daikin/brochure-placeholder.svg",
+						alt: "Brochure cover placeholder",
+						caption: "[BROCHURE COVER]",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/brochure-placeholder.svg",
+						alt: "Brochure spread placeholder",
+						caption: "[BROCHURE SPREAD]",
+					},
+				],
+			},
+			{
+				title: "Selected work — social media & LinkedIn",
+				body: "Social media and LinkedIn content created for Daikin360 communication. Replace with real post visuals.",
+				layout: "gallery",
+				media: [
+					{
+						type: "image",
+						src: "/images/work/daikin/social-placeholder.svg",
+						alt: "LinkedIn post 01 placeholder",
+						caption: "[LINKEDIN POST 01]",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/social-placeholder.svg",
+						alt: "LinkedIn post 02 placeholder",
+						caption: "[LINKEDIN POST 02]",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/social-placeholder.svg",
+						alt: "Social media post 03 placeholder",
+						caption: "[SOCIAL POST 03]",
+					},
+				],
+			},
+			{
+				title: "Selected work — website & Daikin360",
+				body: "Website-related contributions and Adobe Experience Manager (AEM) work for Daikin360. Replace with real screenshots of pages or components you worked on.",
+				layout: "gallery",
+				media: [
+					{
+						type: "image",
+						src: "/images/work/daikin/website-placeholder.svg",
+						alt: "Daikin360 website screenshot placeholder",
+						caption: "[DAIKIN360 WEBSITE SCREENSHOT / AEM PAGE]",
+					},
+				],
+			},
+			{
+				title: "Selected work — other marketing materials",
+				body: "Additional campaign and creative materials produced during the internship. Replace with real visuals.",
+				layout: "gallery",
+				media: [
+					{
+						type: "image",
+						src: "/images/work/daikin/campaign-placeholder.svg",
+						alt: "Campaign visual placeholder",
+						caption: "[CAMPAIGN VISUAL]",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/campaign-placeholder.svg",
+						alt: "Additional marketing material placeholder",
+						caption: "[ADDITIONAL MARKETING MATERIAL]",
+					},
+				],
+			},
+			{
+				title: "What I learned",
+				body: "This internship strengthened my ability to work in an international business environment and to apply corporate brand guidelines with care. I gained practical experience in digital content production, professional communication and collaboration, and international marketing workflows. Working with Adobe Experience Manager also gave me a better understanding of how content is managed and published in a professional digital ecosystem. (Feel free to personalise this text.)",
+			},
+			{
+				title: "Final reflection",
+				body: "My time at Daikin Europe helped me bridge the gap between academic projects and professional creative work. It showed me how design, content and communication come together in a real business context, and it gave me the confidence to contribute to an international marketing team with responsibility and attention to detail.",
+			},
+		],
+		featured: true,
+	},
+	{
 		slug: "Branding",
 		title: "Leglift",
 		subtitle: "First full stack website",
 		year: "2024",
 		role: "Brand identity · Art direction",
 		disciplines: ["Branding", "Graphic design", "Web design"],
+		focus: "Branding & Web",
 		tools: ["Illustrator", "Figma", "React", "VSCode"],
 		summary:
 			"A visual logo for fictional leg excercises website that I made for my first full stack website.",
@@ -95,6 +253,7 @@ export const projects: Project[] = [
 		year: "2024",
 		role: "Design Ui / UX · Interaction design",
 		disciplines: ["App design", "Interaction"],
+		focus: "UI/UX",
 		tools: ["Figma"],
 		summary:
 			"A navigation app for the visually impaired that uses audio cues and haptic feedback to guide users through their environment.",
@@ -142,6 +301,7 @@ export const projects: Project[] = [
 		year: "2024",
 		role: "Product design",
 		disciplines: ["UI / UX"],
+		focus: "UI/UX",
 		tools: ["Figma", "Adobe Express"],
 		summary:
 			"Flash vision is the brand name for a fictional telescope that can be used to travel in a flash of light to reach your desired destination.",
@@ -184,6 +344,7 @@ export const projects: Project[] = [
 		year: "2025",
 		role: "3D design",
 		disciplines: ["3D design"],
+		focus: "3D",
 		tools: ["Blender"],
 		summary:
 			"A growing collection of 3D renders and scene experiments made in Blender — mythology weapons, prehistoric props and playful scenes.",
@@ -273,6 +434,7 @@ export const projects: Project[] = [
 		year: "2024",
 		role: "Product design",
 		disciplines: ["UI / UX"],
+		focus: "UI/UX",
 		tools: ["Figma"],
 		summary:
 			"Calmify is a meditation app that helps users reduce stress and anxiety through guided meditation sessions and mindfulness exercises.",
@@ -310,6 +472,7 @@ export const projects: Project[] = [
 		year: "2024",
 		role: "Art direction · Branding",
 		disciplines: [" Design", "Branding", "Coding"],
+		focus: "Branding & Web",
 		tools: ["Figma", "Illustrator", "VSCode", "AI"],
 		summary:
 			"A guide feature app to report during the BIFFF festival for harassment, unsafe behavior.",
@@ -367,6 +530,7 @@ export const projects: Project[] = [
 			"Game design",
 			"Education",
 		],
+		focus: "Interactive / 3D",
 		tools: [
 			"Unity",
 			"C#",

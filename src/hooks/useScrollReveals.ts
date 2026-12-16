@@ -1,22 +1,23 @@
-import { useEffect } from 'react'
+﻿import { useEffect } from 'react'
 
 /**
  * Reveals every `[data-reveal]` element inside the given root when it enters
- * the viewport. Uses IntersectionObserver + a CSS transition (see base.css),
- * so content is never left hidden if an animation library fails to load.
+ * the viewport. Re-scans on DOM changes so filtered/dynamic content is revealed.
  */
 export function useScrollReveals(rootRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
 
-    const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'))
-    if (targets.length === 0) return
-
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const show = (el: HTMLElement) => el.classList.add('is-visible')
+
     if (prefersReduced || !('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'))
-      return
+      const revealAll = () => root.querySelectorAll<HTMLElement>('[data-reveal]').forEach(show)
+      revealAll()
+      const mo = new MutationObserver(revealAll)
+      mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-reveal'] })
+      return () => mo.disconnect()
     }
 
     const observer = new IntersectionObserver(
@@ -31,7 +32,16 @@ export function useScrollReveals(rootRef: React.RefObject<HTMLElement | null>) {
       { rootMargin: '0px 0px -10% 0px', threshold: 0.12 },
     )
 
-    targets.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    const scan = () => {
+      root.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)').forEach((el) => observer.observe(el))
+    }
+
+    scan()
+    const mo = new MutationObserver(scan)
+    mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-reveal'] })
+    return () => {
+      observer.disconnect()
+      mo.disconnect()
+    }
   }, [rootRef])
 }

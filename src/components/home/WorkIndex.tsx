@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from 'react'
+﻿import { useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { projects, type Project } from '../../data/projects'
 import { useTransition } from '../Transition'
@@ -78,14 +78,17 @@ function WorkTile({
 
 export default function WorkIndex() {
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE)
+  const [filter, setFilter] = useState('All')
   const gridRef = useRef<HTMLDivElement | null>(null)
 
-  const remaining = projects.length - visibleCount
-  const shown = projects.slice(0, visibleCount)
+  const filters = ['All', ...Array.from(new Set(projects.map((p) => p.focus ?? 'Other')))]
+  const filtered = filter === 'All' ? projects : projects.filter((p) => (p.focus ?? 'Other') === filter)
+  const remaining = filtered.length - visibleCount
+  const shown = filtered.slice(0, visibleCount)
 
   const loadMore = () => {
     const from = visibleCount
-    setVisibleCount(Math.min(visibleCount + BATCH, projects.length))
+    setVisibleCount(Math.min(visibleCount + BATCH, filtered.length))
 
     requestAnimationFrame(() => {
       const first = gridRef.current?.querySelectorAll<HTMLElement>('.work-tile')[from]
@@ -93,6 +96,11 @@ export default function WorkIndex() {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       first.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
     })
+  }
+
+  const applyFilter = (next: string) => {
+    setFilter(next)
+    setVisibleCount(INITIAL_VISIBLE)
   }
 
   return (
@@ -107,8 +115,25 @@ export default function WorkIndex() {
           </h2>
         </div>
         <span className="meta work__count" data-reveal>
-          {String(projects.length).padStart(2, '0')} projects
+          {String(filtered.length).padStart(2, '0')} projects
         </span>
+      </div>
+
+      <div className="work__filters" data-reveal aria-label="Filter projects by topic">
+        <span className="meta work__filters-label">Filter</span>
+        <div className="work__filter-list">
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              className={`work-filter${filter === f ? ' is-active' : ''}`}
+              aria-pressed={filter === f}
+              onClick={() => applyFilter(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="work-grid" ref={gridRef}>

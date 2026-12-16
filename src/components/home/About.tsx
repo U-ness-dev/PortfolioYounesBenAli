@@ -51,7 +51,7 @@ export default function About() {
             ))}
 
             <div className="about__row" data-reveal>
-              <span className="meta about__row-label">Tools</span>
+              <span className="meta about__row-label">Office tools</span>
               <span className="about__tags">
                 {profile.tools.map((tool) => (
                   <span key={tool}>{tool}</span>

@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#efebe1"/>
+  <rect x="120" y="90" width="420" height="620" fill="#fff" stroke="#D0C8B8"/>
+  <rect x="660" y="90" width="420" height="620" fill="#fff" stroke="#D0C8B8"/>
+  <text x="170" y="170" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#D4001A">[BROCHURE COVER]</text>
+  <text x="170" y="420" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#615c4e">Replace with brochure cover image</text>
+  <text x="710" y="170" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#D4001A">[BROCHURE SPREAD]</text>
+  <text x="710" y="420" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#615c4e">Replace with brochure spread image</text>
+</svg>
