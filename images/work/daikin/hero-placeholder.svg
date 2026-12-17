@@ -1,0 +1,10 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#f4f1e9"/>
+  <rect x="70" y="70" width="1060" height="660" fill="none" stroke="#D9D2C3" stroke-width="2"/>
+  <rect x="90" y="90" width="220" height="18" fill="#D4001A"/>
+  <text x="90" y="170" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" fill="#171714">Daikin Europe</text>
+  <text x="90" y="230" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#615c4e">Digital Marketing &amp; Creative Experience</text>
+  <text x="90" y="430" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#171714">[HERO / KEY VISUAL PLACEHOLDER]</text>
+  <text x="90" y="480" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#615c4e">Replace with a Daikin360 / internship project image</text>
+  <text x="90" y="700" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#D4001A">Daikin360  •  Marketing Internship  •  Belgium</text>
+</svg>

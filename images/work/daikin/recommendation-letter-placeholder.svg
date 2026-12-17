@@ -1,0 +1,19 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+  <rect width="1000" height="1400" fill="#f6f3ec"/>
+  <rect x="90" y="90" width="820" height="1220" fill="#fff" stroke="#D6CFC0"/>
+  <text x="140" y="180" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#171714">Recommendation Letter</text>
+  <text x="140" y="240" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#615c4e">[RECOMMENDATION LETTER PREVIEW PLACEHOLDER]</text>
+  <line x1="140" y1="290" x2="860" y2="290" stroke="#D4001A" stroke-width="2"/>
+  <text x="140" y="360" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#615c4e">Replace this image with a scan/photo of the official letter.</text>
+  <text x="140" y="400" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#615c4e">Optional: add the full PDF at public/images/work/daikin/recommendation-letter.pdf</text>
+  <rect x="140" y="470" width="720" height="18" fill="#ece7dc"/>
+  <rect x="140" y="520" width="720" height="18" fill="#ece7dc"/>
+  <rect x="140" y="570" width="680" height="18" fill="#ece7dc"/>
+  <rect x="140" y="620" width="700" height="18" fill="#ece7dc"/>
+  <rect x="140" y="670" width="640" height="18" fill="#ece7dc"/>
+  <rect x="140" y="760" width="720" height="18" fill="#ece7dc"/>
+  <rect x="140" y="810" width="690" height="18" fill="#ece7dc"/>
+  <rect x="140" y="860" width="660" height="18" fill="#ece7dc"/>
+  <text x="140" y="1180" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#615c4e">Official recommendation letter from internship mentor</text>
+  <text x="140" y="1230" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#615c4e">(mentor details intentionally omitted / add in real asset)</text>
+</svg>

@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#f4f1e9"/>
+  <rect x="120" y="120" width="280" height="500" rx="18" fill="#fff" stroke="#D0C8B8"/>
+  <rect x="460" y="120" width="280" height="500" rx="18" fill="#fff" stroke="#D0C8B8"/>
+  <rect x="800" y="120" width="280" height="500" rx="18" fill="#fff" stroke="#D0C8B8"/>
+  <text x="150" y="200" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#D4001A">[LINKEDIN POST 01]</text>
+  <text x="490" y="200" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#D4001A">[LINKEDIN POST 02]</text>
+  <text x="830" y="200" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#D4001A">[SOCIAL POST 03]</text>
+  <text x="150" y="390" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#615c4e">Replace with post visual</text>
+  <text x="490" y="390" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#615c4e">Replace with post visual</text>
+  <text x="830" y="390" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#615c4e">Replace with post visual</text>
+</svg>
