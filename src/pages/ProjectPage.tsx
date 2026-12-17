@@ -4,12 +4,115 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import InteractiveImage from "../components/InteractiveImage";
 import { useTransition } from "../components/Transition";
-import { getAdjacentProject, getProject, type ProjectMedia } from "../data/projects";
+import { getAdjacentProject, getProject, type Chapter, type ProjectMedia } from "../data/projects";
 import { useDevicePrefs } from "../hooks/useDevicePrefs";
 import { useScrollReveals } from "../hooks/useScrollReveals";
 import { asset } from "../lib/asset";
 
 gsap.registerPlugin(ScrollTrigger);
+
+function DocumentCard({ item, className = "" }: { item: ProjectMedia; className?: string }) {
+	return (
+		<a
+			className={`chapter__doc ${className}`.trim()}
+			href={asset(item.src)}
+			target="_blank"
+			rel="noreferrer"
+			data-reveal
+		>
+			{item.previewSrc ? (
+				<span className="chapter__doc-preview">
+					<img src={asset(item.previewSrc)} alt="" loading="lazy" decoding="async" />
+					<span className="chapter__doc-icon meta" aria-hidden="true">
+						PDF
+					</span>
+				</span>
+			) : (
+				<span className="chapter__doc-icon meta" aria-hidden="true">
+					PDF
+				</span>
+			)}
+			<span className="chapter__doc-label">{item.caption ?? item.alt}</span>
+			<span className="chapter__doc-hint meta">Open document ↗</span>
+		</a>
+	);
+}
+
+function ChapterSection({
+	chapter,
+	index,
+	openLightbox,
+}: {
+	chapter: Chapter;
+	index: number;
+	openLightbox: (items: ProjectMedia[], index: number) => void;
+}) {
+	const media = chapter.media ?? [];
+	const initialCount = chapter.initialCount ?? media.length;
+	const batchSize = chapter.batchSize ?? 3;
+	const [visibleCount, setVisibleCount] = useState(initialCount);
+	const mediaRef = useRef<HTMLDivElement | null>(null);
+	const shown = media.slice(0, visibleCount);
+	const remaining = media.length - visibleCount;
+	const lightboxItems = media.filter((item) => item.type !== "pdf");
+
+	const loadMore = () => {
+		const from = visibleCount;
+		setVisibleCount(Math.min(visibleCount + batchSize, media.length));
+
+		requestAnimationFrame(() => {
+			const first = Array.from(mediaRef.current?.children ?? [])[from] as HTMLElement | undefined;
+			if (!first) return;
+			const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			first.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+		});
+	};
+
+	return (
+		<section className="chapter">
+			<div className="chapter__label" data-reveal>
+				<span className="meta chapter__label-number">{String(index + 1).padStart(2, "0")}</span>
+				<h2 className="chapter__title">{chapter.title}</h2>
+			</div>
+			<p className="chapter__body" data-reveal>
+				{chapter.body}
+			</p>
+			{media.length > 0 && (
+				<div
+					ref={mediaRef}
+					className={`chapter__media${chapter.layout === "gallery" ? " chapter__media--gallery" : ""}`}
+				>
+					{shown.map((m, mi) => {
+						if (m.type === "pdf") {
+							return <DocumentCard item={m} key={`${m.src}-${mi}`} />;
+						}
+
+						return (
+							<figure className="chapter__shot" key={`${m.src}-${mi}`} data-reveal>
+								<button
+									type="button"
+									className="media-button"
+									aria-label={`Open image: ${m.alt}`}
+									onClick={() => openLightbox(lightboxItems, lightboxItems.indexOf(m))}
+								>
+									<InteractiveImage src={m.src} alt={m.alt} className={m.className} />
+								</button>
+								<figcaption className="meta chapter__caption">{m.caption ?? m.alt}</figcaption>
+							</figure>
+						);
+					})}
+					{remaining > 0 && (
+						<div className="chapter__more" data-reveal>
+							<button type="button" className="work-more" onClick={loadMore}>
+								Show {Math.min(batchSize, remaining)} more
+							</button>
+						</div>
+					)}
+				</div>
+			)}
+		</section>
+	);
+}
 
 export default function ProjectPage() {
 	const { slug: rawSlug } = useParams<{ slug: string }>();
@@ -142,34 +245,12 @@ export default function ProjectPage() {
 
 			<div className="container project__chapters">
 				{project.chapters.map((chapter, i) => (
-					<section className="chapter" key={chapter.title}>
-						<div className="chapter__label" data-reveal>
-							<span className="meta chapter__label-number">
-								{String(i + 1).padStart(2, "0")}
-							</span>
-							<h2 className="chapter__title">{chapter.title}</h2>
-						</div>
-						<p className="chapter__body" data-reveal>
-							{chapter.body}
-						</p>
-						{chapter.media && (
-							<div className={`chapter__media${chapter.layout === "gallery" ? " chapter__media--gallery" : ""}`}>
-								{chapter.media.map((m, mi) => (
-									<figure className="chapter__shot" key={`${m.src}-${mi}`} data-reveal>
-										<button
-											type="button"
-											className="media-button"
-											aria-label={`Open image: ${m.alt}`}
-											onClick={() => openLightbox(chapter.media!, mi)}
-										>
-											<InteractiveImage src={m.src} alt={m.alt} className={m.className} />
-										</button>
-										<figcaption className="meta chapter__caption">{m.caption ?? m.alt}</figcaption>
-									</figure>
-								))}
-							</div>
-						)}
-					</section>
+					<ChapterSection
+						key={`${project.slug}-${chapter.title}`}
+						chapter={chapter}
+						index={i}
+						openLightbox={openLightbox}
+					/>
 				))}
 
 				{project.recommendation && (
@@ -181,8 +262,17 @@ export default function ProjectPage() {
 						<p className="chapter__body" data-reveal>
 							{project.recommendation.note}
 						</p>
-						<div className="recommendation" data-reveal>
-							{project.recommendation.imageSrc && (
+						<div
+							className={`recommendation${
+								project.recommendation.imageSrc
+									? ""
+									: project.recommendation.pdfHref
+										? " recommendation--embed"
+										: " recommendation--document"
+							}`}
+							data-reveal
+						>
+							{project.recommendation.imageSrc ? (
 								<button
 									type="button"
 									className="media-button recommendation__preview"
@@ -207,7 +297,23 @@ export default function ProjectPage() {
 										decoding="async"
 									/>
 								</button>
-							)}
+							) : project.recommendation.pdfHref ? (
+								<object
+									className="recommendation__embed"
+									data={`${asset(project.recommendation.pdfHref)}#toolbar=0&navpanes=0&view=FitH`}
+									type="application/pdf"
+									aria-label="Recommendation letter"
+								>
+									{project.recommendation.previewSrc ? (
+										<img
+											src={asset(project.recommendation.previewSrc)}
+											alt={project.recommendation.previewAlt ?? "Recommendation letter preview"}
+										/>
+									) : (
+										<span className="meta">PDF preview unavailable.</span>
+									)}
+								</object>
+							) : null}
 							<div className="recommendation__actions">
 								<p className="meta recommendation__hint">Official letter from internship mentor</p>
 								{project.recommendation.pdfHref && (

@@ -7,11 +7,12 @@
 // ------------------------------------------------------------------
 
 export interface ProjectMedia {
-	type: "image" | "video";
+	type: "image" | "video" | "pdf";
 	src: string;
 	alt: string;
 	caption?: string;
 	className?: string;
+	previewSrc?: string;
 }
 
 export interface Chapter {
@@ -19,6 +20,8 @@ export interface Chapter {
 	body: string;
 	media?: ProjectMedia[];
 	layout?: "default" | "gallery";
+	initialCount?: number;
+	batchSize?: number;
 }
 
 export interface ProjectLink {
@@ -32,6 +35,8 @@ export interface ProjectRecommendation {
 	note: string;
 	imageSrc?: string;
 	imageAlt?: string;
+	previewSrc?: string;
+	previewAlt?: string;
 	pdfLabel?: string;
 	pdfHref?: string;
 }
@@ -83,17 +88,18 @@ export const projects: Project[] = [
 		],
 		recommendation: {
 			title: "Recommendation letter",
-			note: "Official recommendation letter from my internship mentor. (Replace the placeholder image/PDF with the real letter.)",
-			imageSrc: "/images/work/daikin/recommendation-letter-placeholder.svg",
-			imageAlt: "Recommendation letter preview placeholder",
-			pdfLabel: "View full recommendation (PDF)",
-			pdfHref: "/images/work/daikin/recommendation-letter.pdf",
+			note: "A recommendation letter written by Kevin Viader, my marketing internship mentor, at the end of my time with the Daikin360 team.",
+			previewSrc: "/images/work/daikin/web/recommendation-letter-preview.jpg",
+			previewAlt: "Recommendation letter preview",
+			pdfLabel: "View recommendation letter (PDF)",
+			pdfHref: "/images/work/daikin/web/recommendation-letter.pdf",
 		},
 		media: [
 			{
 				type: "image",
-				src: "/images/work/daikin/hero-placeholder.svg",
-				alt: "Daikin Europe internship — key visual placeholder",
+				src: "/images/work/daikin/web/daikin360-diagram.jpg",
+				alt: "Daikin 360 seven-segment diagram (2027)",
+				className: "media--diagram",
 			},
 		],
 		chapters: [
@@ -103,87 +109,316 @@ export const projects: Project[] = [
 			},
 			{
 				title: "My responsibilities",
-				body: "My role covered a mix of digital and creative tasks. I contributed to social media content creation, including LinkedIn content and communication. I also worked on brochure and marketing material design, supported website-related work for Daikin360, and used Adobe Experience Manager (AEM) as part of the content workflow. Throughout the internship, I took international marketing and content localisation into account, paid close attention to brand consistency and visual communication, and collaborated closely with the marketing team. (Edit this list to match your exact responsibilities.)",
+				body: "My role covered a mix of digital and creative tasks. I contributed to social media content creation, including LinkedIn content and communication. I also worked on brochure and marketing material design, supported website-related work for Daikin360, and used Adobe Experience Manager (AEM) as part of the content workflow. Throughout the internship, I took international marketing and content localisation into account, paid close attention to brand consistency and visual communication, and collaborated closely with the marketing team.",
 			},
 			{
 				title: "Selected work — brochures & printed materials",
-				body: "A selection of brochure and printed material work created during the internship. Replace these placeholders with final exports or mockups.",
+				body: "Three brochures produced during the internship. Each card previews the first page; open it to view the full PDF.",
 				layout: "gallery",
 				media: [
 					{
-						type: "image",
-						src: "/images/work/daikin/brochure-placeholder.svg",
-						alt: "Brochure cover placeholder",
-						caption: "[BROCHURE COVER]",
+						type: "pdf",
+						src: "/images/work/daikin/web/brochure-1.pdf",
+						previewSrc: "/images/work/daikin/web/brochure-1-preview.jpg",
+						alt: "Brochure 1",
+						caption: "Brochure 01 — printed material (PDF)",
 					},
 					{
-						type: "image",
-						src: "/images/work/daikin/brochure-placeholder.svg",
-						alt: "Brochure spread placeholder",
-						caption: "[BROCHURE SPREAD]",
+						type: "pdf",
+						src: "/images/work/daikin/web/brochure-2.pdf",
+						previewSrc: "/images/work/daikin/web/brochure-2-preview.jpg",
+						alt: "Brochure 2",
+						caption: "Brochure 02 — printed material (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/brochure-3.pdf",
+						previewSrc: "/images/work/daikin/web/brochure-3-preview.jpg",
+						alt: "Brochure 3",
+						caption: "Brochure 03 — printed material (PDF)",
 					},
 				],
 			},
 			{
 				title: "Selected work — social media & LinkedIn",
-				body: "Social media and LinkedIn content created for Daikin360 communication. Replace with real post visuals.",
+				body: "LinkedIn content created for Daikin360. Carousel posts are labelled as such; the remaining posts are single-image publications. The final item shows the wireframe-to-final process for the first six posts.",
+				layout: "gallery",
+				initialCount: 3,
+				batchSize: 3,
+				media: [
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-01.jpg",
+						alt: "Daikin360 LinkedIn carousel post 1",
+						caption: "LinkedIn carousel 01",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-02.jpg",
+						alt: "Daikin360 LinkedIn carousel post 2",
+						caption: "LinkedIn carousel 02",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-03.jpg",
+						alt: "Daikin360 LinkedIn carousel post 3",
+						caption: "LinkedIn carousel 03",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-04.jpg",
+						alt: "Daikin360 LinkedIn carousel post 4",
+						caption: "LinkedIn carousel 04",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-05.jpg",
+						alt: "Daikin360 LinkedIn carousel post 5",
+						caption: "LinkedIn carousel 05",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-06.jpg",
+						alt: "Daikin360 LinkedIn carousel post 6",
+						caption: "LinkedIn carousel 06",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-07.jpg",
+						alt: "Daikin360 LinkedIn post 7",
+						caption: "LinkedIn post 07",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-08.jpg",
+						alt: "Daikin360 LinkedIn post 8",
+						caption: "LinkedIn post 08",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-09.jpg",
+						alt: "Daikin360 LinkedIn carousel post 9",
+						caption: "LinkedIn carousel 09",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-10.jpg",
+						alt: "Daikin360 LinkedIn post 10",
+						caption: "LinkedIn post 10",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-11.jpg",
+						alt: "Daikin360 LinkedIn post 11",
+						caption: "LinkedIn post 11",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-12.jpg",
+						alt: "Daikin360 LinkedIn post 12",
+						caption: "LinkedIn post 12",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-13.jpg",
+						alt: "Daikin360 LinkedIn carousel post 13",
+						caption: "LinkedIn carousel 13",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-14.jpg",
+						alt: "Daikin360 LinkedIn post 14",
+						caption: "LinkedIn post 14",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-15.jpg",
+						alt: "Daikin360 LinkedIn post 15",
+						caption: "LinkedIn post 15",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-16.jpg",
+						alt: "Daikin360 LinkedIn post 16",
+						caption: "LinkedIn post 16",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-17.jpg",
+						alt: "Daikin360 LinkedIn carousel post 17",
+						caption: "LinkedIn carousel 17",
+						className: "media--wide",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-18.jpg",
+						alt: "Daikin360 LinkedIn post 18",
+						caption: "LinkedIn post 18",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-19.jpg",
+						alt: "Daikin360 LinkedIn post 19",
+						caption: "LinkedIn post 19",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/post-20.jpg",
+						alt: "Daikin360 LinkedIn post 20",
+						caption: "LinkedIn post 20",
+						className: "media--portrait",
+					},
+					{
+						type: "image",
+						src: "/images/work/daikin/web/posts-process.jpg",
+						alt: "Wireframe mockups and final designs for the first six LinkedIn posts",
+						caption: "Process — first six posts from wireframe to final design",
+						className: "media--process",
+					},
+				],
+			},
+			{
+				title: "Selected work — case studies",
+				body: "Three customer case studies covering different markets and sectors.",
 				layout: "gallery",
 				media: [
 					{
 						type: "image",
-						src: "/images/work/daikin/social-placeholder.svg",
-						alt: "LinkedIn post 01 placeholder",
-						caption: "[LINKEDIN POST 01]",
+						src: "/images/work/daikin/web/case-study-1.jpg",
+						alt: "Case study — Herdado de Esporão, Portugal",
+						caption: "Portugal — Herdado de Esporão",
+						className: "media--case-study",
 					},
 					{
 						type: "image",
-						src: "/images/work/daikin/social-placeholder.svg",
-						alt: "LinkedIn post 02 placeholder",
-						caption: "[LINKEDIN POST 02]",
+						src: "/images/work/daikin/web/case-study-2.jpg",
+						alt: "Case study — MVM Dome, Hungary",
+						caption: "Hungary — MVM Dome",
+						className: "media--case-study",
 					},
 					{
 						type: "image",
-						src: "/images/work/daikin/social-placeholder.svg",
-						alt: "Social media post 03 placeholder",
-						caption: "[SOCIAL POST 03]",
+						src: "/images/work/daikin/web/case-study-3.jpg",
+						alt: "Case study — Zorggroep Ter Weel, Netherlands",
+						caption: "Netherlands — Zorggroep Ter Weel",
+						className: "media--case-study",
 					},
 				],
 			},
 			{
 				title: "Selected work — website & Daikin360",
-				body: "Website-related contributions and Adobe Experience Manager (AEM) work for Daikin360. Replace with real screenshots of pages or components you worked on.",
+				body: "Figma comparisons of Daikin360 pages I helped upgrade, showing the previous and redesigned versions side by side. Each card previews the comparison; open it to view the full PDF.",
 				layout: "gallery",
+				initialCount: 3,
+				batchSize: 3,
 				media: [
 					{
-						type: "image",
-						src: "/images/work/daikin/website-placeholder.svg",
-						alt: "Daikin360 website screenshot placeholder",
-						caption: "[DAIKIN360 WEBSITE SCREENSHOT / AEM PAGE]",
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-06.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-06-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 06",
+						caption: "Website comparison 06 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-07.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-07-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 07",
+						caption: "Website comparison 07 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-14.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-14-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 14",
+						caption: "Website comparison 14 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-19.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-19-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 19",
+						caption: "Website comparison 19 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-26.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-26-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 26",
+						caption: "Website comparison 26 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-30.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-30-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 30",
+						caption: "Website comparison 30 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-37.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-37-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 37",
+						caption: "Website comparison 37 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-42.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-42-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 42",
+						caption: "Website comparison 42 (PDF)",
+					},
+					{
+						type: "pdf",
+						src: "/images/work/daikin/web/website-compare-51.pdf",
+						previewSrc: "/images/work/daikin/web/website-compare-51-preview.jpg",
+						alt: "Old and new Daikin360 website comparison 51",
+						caption: "Website comparison 51 (PDF)",
 					},
 				],
 			},
 			{
 				title: "Selected work — other marketing materials",
-				body: "Additional campaign and creative materials produced during the internship. Replace with real visuals.",
+				body: "Two overview boards used to review the work across the semester: one for the LinkedIn posts and one for the key Daikin360 pages.",
 				layout: "gallery",
 				media: [
 					{
 						type: "image",
-						src: "/images/work/daikin/campaign-placeholder.svg",
-						alt: "Campaign visual placeholder",
-						caption: "[CAMPAIGN VISUAL]",
+						src: "/images/work/daikin/web/overview-sem1.jpg",
+						alt: "Semester one overview of LinkedIn posts",
+						caption: "Semester one overview — LinkedIn posts",
+						className: "media--overview",
 					},
 					{
 						type: "image",
-						src: "/images/work/daikin/campaign-placeholder.svg",
-						alt: "Additional marketing material placeholder",
-						caption: "[ADDITIONAL MARKETING MATERIAL]",
+						src: "/images/work/daikin/web/overview-web.jpg",
+						alt: "Overview of key Daikin360 website pages",
+						caption: "Daikin360 website — key pages",
+						className: "media--overview",
 					},
 				],
 			},
 			{
 				title: "What I learned",
-				body: "This internship strengthened my ability to work in an international business environment and to apply corporate brand guidelines with care. I gained practical experience in digital content production, professional communication and collaboration, and international marketing workflows. Working with Adobe Experience Manager also gave me a better understanding of how content is managed and published in a professional digital ecosystem. (Feel free to personalise this text.)",
+				body: "This internship strengthened my ability to work in an international business environment and to apply corporate brand guidelines with care. I gained practical experience in digital content production, professional communication and collaboration, and international marketing workflows. Working with Adobe Experience Manager also gave me a better understanding of how content is managed and published in a professional digital ecosystem.",
 			},
 			{
 				title: "Final reflection",
