@@ -48,7 +48,6 @@ export default function Contact() {
       <div className="contact__inner">
         <div className="contact__kicker" data-reveal>
           <span className="meta section-label">04 — Contact</span>
-          <span className="meta">{profile.availability}</span>
         </div>
 
         <h2 className="contact__lead" data-reveal>

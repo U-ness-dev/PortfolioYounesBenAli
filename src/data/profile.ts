@@ -28,7 +28,6 @@ export interface Profile {
 	skills: SkillGroup[];
 	languages: Language[];
 	tools: string[];
-	availability: string;
 }
 
 export const profile: Profile = {
@@ -54,7 +53,7 @@ export const profile: Profile = {
 	],
 	education: [
 		{
-			degree: "Bachelor in Graphic Design",
+			degree: "Bachelor in Multimedia & Creative Technology (MCT)",
 			school: "Erasmushogeschool Brussel",
 			year: "2023-2026",
 		},
@@ -116,7 +115,6 @@ export const profile: Profile = {
 		{ lang: "Arabic", level: "A2" },
 	],
 	tools: ["Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint"],
-	availability: "Currently available for freelance and collaborations",
 };
 
 export const emailjsConfig = {

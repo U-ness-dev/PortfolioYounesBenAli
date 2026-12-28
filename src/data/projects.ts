@@ -437,9 +437,9 @@ export const projects: Project[] = [
 		focus: "Branding & Web",
 		tools: ["Illustrator", "Figma", "React", "VSCode"],
 		summary:
-			"A visual logo for fictional leg excercises website that I made for my first full stack website.",
+			"A visual logo for fictional leg exercises website that I made for my first full stack website.",
 		statement:
-			"A logo for a leg excercises website that I made for my first full stack website.",
+			"A logo for a leg exercises website that I made for my first full stack website.",
 		media: [
 			{
 				type: "image",
@@ -451,7 +451,7 @@ export const projects: Project[] = [
 		chapters: [
 			{
 				title: "Context",
-				body: "During a course called WEB2, I was tasked to make a full stack website. I decided to make a leg excercises website called Leglift. I designed the logo and the website to be simple and easy to use.",
+				body: "During a course called WEB2, I was tasked to make a full stack website. I decided to make a leg exercises website called Leglift. I designed the logo and the website to be simple and easy to use.",
 				media: [
 					{
 						type: "image",
@@ -462,7 +462,7 @@ export const projects: Project[] = [
 			},
 			{
 				title: "Concept",
-				body: "The inspiration was first found from Basic fit's website, Smooth and calm coulours were used to make the website feel more welcoming and friendly. The logo was designed to be simple and memorable, with a focus on the letter 'L' and a leg excercise icon.",
+				body: "The inspiration was first found from Basic fit's website, Smooth and calm colours were used to make the website feel more welcoming and friendly. The logo was designed to be simple and memorable, with a focus on the letter 'L' and a leg exercise icon.",
 			},
 			{
 				title: "Process",
@@ -477,14 +477,14 @@ export const projects: Project[] = [
 			},
 			{
 				title: "Outcome",
-				body: "Leglift was born for people who aren't familiar with leg excercises and want to learn how to do them. The website is easy to use and navigate, and discover leg excercises for beginners to experts.",
+				body: "Leglift was born for people who aren't familiar with leg exercises and want to learn how to do them. The website is easy to use and navigate, and discover leg exercises for beginners to experts.",
 			},
 		],
 	},
 	{
 		slug: "Navisgo",
 		title: "Navisgo",
-		subtitle: "An navigation app for the visually impaired",
+		subtitle: "A navigation app for the visually impaired",
 		year: "2024",
 		role: "Design Ui / UX · Interaction design",
 		disciplines: ["App design", "Interaction"],
@@ -756,7 +756,7 @@ export const projects: Project[] = [
 	{
 		slug: "Where Are You?",
 		title: "Where Are You?",
-		subtitle: "An interactive window into urban data",
+		subtitle: "an interactive 3D Game about history",
 		year: "2026",
 		role: "Final Work Bachelor MCT",
 		disciplines: [
@@ -793,7 +793,7 @@ export const projects: Project[] = [
 		chapters: [
 			{
 				title: "Context",
-				body: "History and communication skills are important for children to learn, but they can be boring and unengaging. We want wanted to create a game that would make learning history and communication skills fun and interactive. The game is set in a 3D environment where the player has to find their way to a specific location or do a specific task in the world. The players has to communicate with each other in order to find their way to the destination.",
+				body: "History and communication skills are important for children to learn, but they can be boring and unengaging. We wanted to create a game that would make learning history and communication skills fun and interactive. The game is set in a 3D environment where the player has to find their way to a specific location or do a specific task in the world. The players has to communicate with each other in order to find their way to the destination.",
 			},
 			{
 				title: "Concept",
